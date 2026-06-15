@@ -1,0 +1,44 @@
+#include <windows.h>
+#include <stdio.h>
+
+int main() {
+    int resposta;
+
+    // Primeira pergunta
+    resposta = MessageBox(
+        NULL, 
+        "Isadora, aceitas namorar comigo?", 
+        "Pedido de Namoro", 
+        MB_YESNO | MB_ICONQUESTION
+    );
+
+    // Se a pessoa clicar em "Não" (IDNO)
+    while (resposta == IDNO) {
+        MessageBox(
+            NULL, 
+            "Resposta errada! Tenta novamente. 😉", 
+            "Erro do Sistema", 
+            MB_OK | MB_ICONEXCLAMATION
+        );
+        
+        // Pergunta novamente até que a resposta seja "Sim"
+        resposta = MessageBox(
+            NULL, 
+            "Isadora, aceitas namorar comigo?", 
+            "Pedido de Namoro", 
+            MB_YESNO | MB_ICONQUESTION
+        );
+    }
+
+    // Se a pessoa clicar em "Sim" (IDYES)
+    if (resposta == IDYES) {
+        MessageBox(
+            NULL, 
+            "Que bom que aceitaste! Eu amo-te! ❤️", 
+            "Pedido de Namoro", 
+            MB_OK | MB_ICONINFORMATION
+        );
+    }
+
+    return 0;
+}
